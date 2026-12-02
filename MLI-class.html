@@ -121,6 +121,7 @@ const CATS=['加东中国班','加东国际班','加西中国班'];
 const DEF_CFG={
  hol:['2025-12-24','2025-12-25','2025-12-26','2025-12-31','2026-01-01','2026-02-16','2026-04-03','2026-05-18','2026-06-24','2026-07-01','2026-09-07','2026-10-12','2026-12-25','2027-01-01','2027-02-15','2027-03-26','2027-05-24','2027-06-24','2027-07-01','2027-08-02','2027-09-06','2027-10-11','2027-12-24','2027-12-25','2027-12-26','2027-12-27'],
  holW:['2026-09-30','2026-11-11','2027-09-30','2027-11-11'],
+ holFT:['2026-12-29','2026-12-30'],
  noMidFrom:'2026-09-01',
  oldBefore:'2026-02-01',
  st:{
@@ -149,7 +150,7 @@ function load(){
  const s=sGet(SKEY);
  CFG=s&&s.cfg?s.cfg:JSON.parse(JSON.stringify(DEF_CFG));
  for(const k in DEF_CFG.st) if(!CFG.st[k]) CFG.st[k]=JSON.parse(JSON.stringify(DEF_CFG.st[k]));
- if(!CFG.oldBefore)CFG.oldBefore=DEF_CFG.oldBefore; if(CFG.st.C5T.sOld==null)CFG.st.C5T.sOld=30;
+ if(!CFG.oldBefore)CFG.oldBefore=DEF_CFG.oldBefore; if(CFG.st.C5T.sOld==null)CFG.st.C5T.sOld=30; if(!CFG.holFT)CFG.holFT=DEF_CFG.holFT.slice();
  if(!CFG.mail) CFG.mail=Object.assign({},MAILSEED.mail);
  if(CFG.host==null) CFG.host='';
  if(!CFG.leaveApi) CFG.leaveApi='https://script.google.com/macros/s/AKfycbzaBB4v9o5TWGIY2m87Nr0FTQraMvTPVAUTvcN8YwUMlikIrhOZpJkW26gRte3u4nmY/exec';
@@ -213,6 +214,44 @@ PATCHES.push({id:'p1023-xmas',run:()=>{CFG.hol=CFG.hol||[];['2026-12-24','2026-1
 PATCHES.push({id:'p1103-261030',run:()=>{if(CLS.some(c=>c.id==='261030'))return;CLS.unshift({id:'261030',code:'261030',cat:'加东中国班',ft:false,coh:'2026-10-30',stage:'A1',start:'2026-10-30',wd:[0,2,4],fr:[2],off:[],note:'线上班；A0 语音由 Shawn 上（含周三）',unset:false,sheetEnd:'',a0:3,ph:'Shawn',tch:[{id:'shawn',n:'Shawn',zh:true,d:[0,4]},{id:'sharfaa',n:'Sharfaa',zh:false,d:[2]}]})}});
 PATCHES.push({id:'p1103-0417tt',run:()=>{const c=CLS.find(c=>c.id==='260417');if(!c)return;c.tch.forEach(t=>{if(t.zh&&/tingting/i.test(t.id+t.n)&&!(t.stg&&t.stg.length))t.stg=['A1','A2','C5G','C5T']})}});
 PATCHES.push({id:'p1026-1229wj',run:()=>{['261001','261002'].forEach(id=>{const c=CLS.find(c=>c.id===id);if(!c)return;c.off=c.off||[];if(!c.off.includes('2026-12-29')){c.off.push('2026-12-29');c.off.sort()}})}});
+// ---- 2026/12/02 依课程系统（system.languageplanet.ca）更新 ----
+function P1202c(id){return CLS.find(c=>c.id===id)}
+function P1202end(c,tid,to,d){c.tch.forEach(t=>{if(t.id===tid&&!t.to&&(!d||JSON.stringify(t.d)===JSON.stringify(d)))t.to=to})}
+function P1202note(c,s){if(!(c.note||'').includes(s))c.note=(c.note?c.note+'；':'')+s}
+PATCHES.push({id:'p1202-new3',run:()=>{
+ const H=(ds,tm)=>({hr:Object.fromEntries(ds.map(i=>[i,3])),tm:Object.fromEntries(ds.map(i=>[i,tm]))});
+ if(!CLS.some(c=>c.code==='261201'&&c.cat==='加东中国班'))CLS.unshift(Object.assign({id:'261201',code:'261201',cat:'加东中国班',ft:false,coh:'2026-12-01',stage:'A1',start:'2026-12-01',last:'C7',wd:[0,1,5],fr:[0],off:[],a0:3,ph:'',unset:false,sheetEnd:'',
+  note:'多伦多面授；课程系统：周二、周六中教 Shawn，周一外教 Monika',tch:[{id:'shawn',n:'Shawn',zh:true,d:[1,5]},{id:'monika',n:'Monika',zh:false,d:[0]}]},H([0,1,5],'18:30-21:30')));
+ if(!CLS.some(c=>c.code==='261201'&&c.cat==='加西中国班'))CLS.unshift(Object.assign({id:'261201w',code:'261201',cat:'加西中国班',ft:false,coh:'2026-12-01',stage:'A1',start:'2026-12-01',last:'C7',wd:[0,1,4],fr:[4],off:[],a0:3,ph:'',unset:false,sheetEnd:'',
+  note:'课程系统：周一、周二 Xing，周五 Nada；时间为温哥华时间',tch:[{id:'tingting-xing',n:'Tingting Xing',zh:true,d:[0,1]},{id:'nada',n:'Nada',zh:false,d:[4]}]},H([0,1,4],'19:00-22:00')));
+ if(!CLS.some(c=>c.code==='261120'))CLS.unshift(Object.assign({id:'261120',code:'261120',cat:'加东中国班',ft:false,coh:'2026-11-20',stage:'A1',start:'2026-11-20',last:'C7',wd:[0,2,4],fr:[2],off:[],a0:3,ph:'',unset:false,sheetEnd:'',
+  note:'课程系统只写周一三五 19:00-22:00，没写哪天外教——暂定周三 Maroua，请确认',tch:[{id:'jade',n:'Jade',zh:true,d:[0,4]},{id:'maroua',n:'Maroua',zh:false,d:[2]}]},H([0,2,4],'19:00-22:00')));
+}});
+PATCHES.push({id:'p1202-dates',run:()=>{let c;
+ if(c=P1202c('260703')){c.stOv=Object.assign({},c.stOv,{C7:'2026-12-11'});c.tch=c.tch.filter(t=>t.id!=='tbd-0703');if(!c.tch.some(t=>t.id==='emna'))c.tch.push({id:'emna',n:'Emna',zh:false,d:[0,1],stg:['C6','C7']});P1202note(c,'12/2 依课程系统：CLB6、CLB7 周一二 Emna、周三四五 Afrouz；CLB7 12/11 开始')}
+ if(c=P1202c('251215w')){c.stOv=Object.assign({},c.stOv,{C7:'2026-11-04'});P1202note(c,'12/2 依课程系统：CLB7 11/4 开始')}
+ if(c=P1202c('260708w')){c.start='2026-09-16';P1202note(c,'12/2 依课程系统：A2 9/16 开始')}
+ if(c=P1202c('261016w')){c.sOv=Object.assign({},c.sOv,{A1:29});P1202note(c,'12/2 依课程系统：A1 共 29 堂到 11/26，A2 11/27 开始')}
+}});
+PATCHES.push({id:'p1202-tch',run:()=>{let c;
+ if(c=P1202c('260917')){if(!c.tch.some(t=>t.id==='luo-man')){P1202end(c,'shihan','2026-11-24');c.tch.push({id:'luo-man',n:'Luo Man',zh:true,d:[3,5],from:'2026-11-25'});P1202note(c,'12/2 依课程系统：A2 起周四周六 Luo Man、周三 Elnaz')}}
+ if(c=P1202c('260807')){if(!c.tch.some(t=>t.id==='emna')){P1202end(c,'nina','2026-11-26');c.tch.push({id:'emna',n:'Emna',zh:false,d:[],from:'2026-11-27'});P1202note(c,'12/2 依课程系统：CLB5 TCF（11/27 起）Emna + Afrouz，课程系统没写分天，请补 Emna 的星期')}}
+ if(c=P1202c('260625w')){if(!c.tch.some(t=>t.id==='michelle')){c.tch.forEach(t=>{if(['sun-zhen','dounia'].includes(t.id)&&!t.stg)t.stg=['A1','A2']});c.tch.push({id:'henok',n:'Henok',zh:false,d:[2],stg:['C5G','C5T','C6','C7']},{id:'michelle',n:'Michelle',zh:false,d:[3,5],stg:['C5G','C5T','C6','C7']});P1202note(c,'12/2 依课程系统：CLB5 语法（11/26 起）周三 Henok、周四周六 Michelle')}}
+ if(c=P1202c('260306w')){if(!c.tch.some(t=>t.id==='ogaga')){P1202end(c,'delicia','2026-12-03');c.tch.push({id:'ogaga',n:'Ogaga',zh:false,d:[0],sk:'CE+EE',from:'2026-12-04'});P1202note(c,'12/2 依课程系统：CLB7（12/4 起）周一 Ogaga、周四周五 Dyhia')}}
+ if(c=P1202c('260417')){if(!c.tch.some(t=>t.id==='michelle')){c.tch.push({id:'michelle',n:'Michelle',zh:false,d:[0],from:'2026-11-30'});P1202note(c,'12/2 依课程系统：CLB6（11/30 起）周一 Michelle、周五周六 Sahar Z.')}}
+ if(c=P1202c('260406')){if(!c.tch.some(t=>t.id==='madhavi')){c.tch.push({id:'madhavi',n:'Madhavi',zh:false,d:[],from:'2026-11-27'});P1202note(c,'12/2 依课程系统：CLB6（11/27 起）Fourat + Madhavi，课程系统没写分天，请补星期')}}
+ if(c=P1202c('260316')){if(!c.tch.some(t=>t.id==='dyhia')){P1202end(c,'jade','2026-11-04');c.tch.push({id:'dyhia',n:'Dyhia',zh:false,d:[0],from:'2026-11-05'});P1202note(c,'12/2 依课程系统：CLB6、CLB7 周一 Dyhia、周四周五 Maya')}}
+ if(c=P1202c('260213')){if(!c.tch.some(t=>t.id==='dounia')){P1202end(c,'serge','2026-11-05');c.tch.push({id:'serge',n:'Serge',zh:false,d:[1,4],sk:'CO+EO',from:'2026-11-06'},{id:'dounia',n:'Dounia',zh:false,d:[3],from:'2026-11-06'});P1202note(c,'12/2 依课程系统：CLB7（11/6 起）周二周五 Serge、周四 Dounia')}}
+ if(c=P1202c('260821')){if(!c.tch.some(t=>t.id==='alim')){P1202end(c,'vera','2026-11-25');c.tch.push({id:'alim',n:'Alim',zh:false,d:[1,2,3],from:'2026-11-26'});P1202note(c,'12/2 依课程系统：CLB5 语法（11/26 起）周二三四 Alim、周一五 Elnaz；CLB5 TCF（12/15 起）课程系统还没排老师')}}
+ if(c=P1202c('260516w')){if(!c.tch.some(t=>t.id==='dyhia')){P1202end(c,'bita','2026-11-09');P1202end(c,'viola','2026-11-09');c.tch.push({id:'viola',n:'Viola',zh:true,d:[3],from:'2026-11-10'},{id:'dyhia',n:'Dyhia',zh:false,d:[1,5],from:'2026-11-10'});P1202note(c,'12/2 依课程系统：CLB5 TCF（11/10 起）周二周六 Dyhia、周四 Viola')}}
+ if(c=P1202c('260609')){if(!c.tch.some(t=>t.from==='2026-12-03')){P1202end(c,'ze-han-sun','2026-12-02');P1202end(c,'maroua','2026-12-02');c.tch.push({id:'ze-han-sun',n:'Ze Han Sun',zh:true,d:[1],from:'2026-12-03'},{id:'maroua',n:'Maroua',zh:false,d:[3,4],from:'2026-12-03'});P1202note(c,'12/2 依课程系统：CLB5 TCF（12/3 起）周二 Ze Han Sun、周四周五 Maroua')}}
+}});
+PATCHES.push({id:'p1202-0406',run:()=>{const c=P1202c('260406');if(!c||c.tch.some(t=>t.from==='2026-12-09'))return;
+ c.tch=c.tch.filter(t=>t.id!=='madhavi');P1202end(c,'fourat','2026-11-26');
+ c.tch.push({id:'fourat',n:'Fourat',zh:false,d:[0,4],from:'2026-11-27'},{id:'fourat',n:'Fourat',zh:false,d:[2],from:'2026-11-27',to:'2026-12-08'},{id:'madhavi',n:'Madhavi',zh:false,d:[2],from:'2026-12-09'});
+ c.note=(c.note||'').replace(/；?12\/2 依课程系统：CLB6（11\/27 起）Fourat \+ Madhavi，课程系统没写分天，请补星期/,'');
+ P1202note(c,'12/2 依班级公告：CLB6（11/27 起）周一周五 Fourat（CO、CE、EE），周三 Madhavi（考官，EO）12/9 起；12/2 那个周三暂算 Fourat')}});
+PATCHES.push({id:'p1202-holft',run:()=>{if(!CFG.holFT)CFG.holFT=['2026-12-29','2026-12-30']}});
 function applyPatches(){CFG.patches=CFG.patches||[];let ch=false;PATCHES.forEach(p=>{if(CFG.patches.includes(p.id))return;try{p.run();CFG.patches.push(p.id);ch=true}catch(e){}});return ch}
 // ---- 练习模式 ----
 let DEMO=null;
@@ -253,7 +292,7 @@ async function boot(){
 }
 function useState(st){const api=CFG.leaveApi,localMail=CFG.mail;CFG=st.cfg||CFG;CFG.mail=localMail&&Object.keys(localMail).length?localMail:Object.assign({},MAILSEED.mail);CLS=st.cls;EX=st.ex||EX;CFG.leaveApi=api;BASE=st.savedAt||null;
  for(const k in DEF_CFG.st) if(!CFG.st[k]) CFG.st[k]=JSON.parse(JSON.stringify(DEF_CFG.st[k]));
- if(!CFG.oldBefore)CFG.oldBefore=DEF_CFG.oldBefore; if(CFG.st.C5T.sOld==null)CFG.st.C5T.sOld=30;
+ if(!CFG.oldBefore)CFG.oldBefore=DEF_CFG.oldBefore; if(CFG.st.C5T.sOld==null)CFG.st.C5T.sOld=30; if(!CFG.holFT)CFG.holFT=DEF_CFG.holFT.slice();
  sSet(SKEY,{cfg:CFG,cls:CLS,ex:EX,ver:SEED_VER});}
 // ---- dates (UTC, ISO strings) ----
 const P=s=>{const[a,b,c]=s.split('-').map(Number);return Date.UTC(a,b-1,c)};
@@ -272,7 +311,7 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&g
 // ---- core calc ----
 const monday=d=>addD(d,-wdOf(d));
 function cdays(c){
- const hol=new Set([...CFG.hol,...(isWest(c)?CFG.holW:[]),...(c.off||[])]);
+ const hol=new Set([...CFG.hol,...(isWest(c)?CFG.holW:[]),...(c.ft&&!isIntl(c)?(CFG.holFT||[]):[]),...(c.off||[])]);
  const wd=new Set(c.wd);
  const next=(d,incl)=>{let x=incl?d:addD(d,1),g=0;while(!(wd.has(wdOf(x))&&!hol.has(x))){x=addD(x,1);if(++g>800)return null}return x};
  return {hol,wd,next};
@@ -1078,6 +1117,7 @@ function vSet(){
  <div class="row" style="margin-top:10px"><label class="f">此日期起开班的中国班用新制：A1、A2 没有期中，A2 改 37 堂，没有 CLB5 语法<input type="date" value="${CFG.noMidFrom}" onchange="CFG.noMidFrom=this.value;save()"></label></div></div>
  <div class="card"><h2>假期（全部班级跳过）</h2><textarea id="hol">${CFG.hol.join('\n')}</textarea>
  <h2 style="margin-top:12px">加西额外假期（只有加西班跳过）</h2><textarea id="holW" style="min-height:70px">${CFG.holW.join('\n')}</textarea>
+ <h2 style="margin-top:12px">全日班额外假期（只有全日中国班跳过）</h2><textarea id="holFT" style="min-height:70px">${(CFG.holFT||[]).join('\n')}</textarea>
  <div class="row" style="margin-top:8px"><button class="btn pri" onclick="saveHol()">保存假期</button></div></div>
  <div class="card"><h2>老师邮箱（考试统计与邮件用）</h2><p class="note">来自考试统计文档；改了自动保存。</p>
  <div class="tw"><table><tr><th>老师</th><th>邮箱</th></tr>${tchAll().map(([id,n])=>`<tr><td>${esc(n)}</td><td><input style="width:300px;max-width:70vw" value="${esc(CFG.mail[id]||'')}" onchange="if(this.value.trim())CFG.mail['${id}']=this.value.trim();else delete CFG.mail['${id}'];save()"></td></tr>`).join('')}</table></div>
@@ -1094,7 +1134,7 @@ function vSet(){
  <button class="btn" onclick="if(confirm('改回 10/13 课表的班级与默认设定？你自己加的班会消失。')){try{localStorage.removeItem(SKEY)}catch(e){};load();render()}">恢复为 10/13 课表</button></div></div>`;
 }
 function tchAll(){const m=new Map();CLS.forEach(c=>c.tch.forEach(t=>m.set(t.id,t.n)));Object.keys(CFG.mail).forEach(id=>{if(!m.has(id))m.set(id,MAILSEED.names[id]||id)});return [...m.entries()].sort((a,b)=>a[1].localeCompare(b[1]))}
-function saveHol(){const rd=id=>document.getElementById(id).value.split(/\s+/).map(s=>normDate(s)).filter(Boolean).sort();CFG.hol=[...new Set(rd('hol'))];CFG.holW=[...new Set(rd('holW'))];save();render();alert('已保存')}
+function saveHol(){const rd=id=>document.getElementById(id).value.split(/\s+/).map(s=>normDate(s)).filter(Boolean).sort();CFG.hol=[...new Set(rd('hol'))];CFG.holW=[...new Set(rd('holW'))];CFG.holFT=[...new Set(rd('holFT'))];save();render();alert('已保存')}
 function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click()}
 function exportJ(){dl('MLI班级管理备份_'+TODAY+'.json',JSON.stringify({cfg:CFG,cls:CLS,ex:EX,ver:SEED_VER},null,1),'application/json')}
 function importJ(inp){const f=inp.files[0];if(!f)return;f.text().then(t=>{try{const o=JSON.parse(t);if(!o.cls)throw 0;CFG=o.cfg||CFG;CLS=o.cls;EX=o.ex||EX;save();render();alert('已导入 '+CLS.length+' 个班')}catch(e){alert('文件格式不对')}})}
