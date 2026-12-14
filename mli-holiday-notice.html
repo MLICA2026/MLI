@@ -1,4 +1,4 @@
-<title>MLI 放假通知海报</title>
+<title>MLI holiday poster</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Serif+Display&family=Creepster&family=Luckiest+Guy&family=Permanent+Marker&family=Ma+Shan+Zheng&family=Fredoka:wght@500;700&family=Outfit:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap">
@@ -59,120 +59,128 @@ canvas{touch-action:none;cursor:grab}
 canvas{display:block;width:100%;height:auto}
 .note{color:var(--muted);font-size:12.5px;line-height:1.55;margin:0}
 .status{font-size:13px;color:var(--muted);min-height:1.2em}
+.topbar{display:flex;justify-content:flex-end;max-width:1300px;margin:0 auto;padding-top:16px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.topbar+.wrap{padding-top:12px}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;background:var(--panel);padding:3px;gap:2px}
+.lang button{font:600 13px var(--ui);border:0;background:transparent;color:var(--muted);border-radius:999px;padding:6px 12px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
 details summary{cursor:pointer;font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.04em}
 details[open] summary{margin-bottom:8px}
 </style>
 
+<div class="topbar"><div class="lang" id="lang" role="group" aria-label="Language">
+  <button data-v="en" aria-pressed="true">English</button><button data-v="zh" aria-pressed="false">中文</button><button data-v="fr" aria-pressed="false">Français</button>
+</div></div>
 <div class="wrap">
-  <section class="panel" aria-label="设置">
+  <section class="panel" data-i18n-aria="aSettings" aria-label="Settings">
     <div>
-      <h1>MLI 放假通知海报</h1>
-      <p class="sub">选节日和年份，放假日期、复课日期和文字都会自动生成，下面每一项都可以再改。</p>
+      <h1 data-i18n="title">MLI holiday poster</h1>
+      <p class="sub" data-i18n="intro"></p>
     </div>
 
     <div class="grp">
-      <span class="lbl">节日</span>
+      <span class="lbl" data-i18n="holiday"></span>
       <select id="hol"></select>
       <div class="row2">
-        <label class="grp"><span class="lbl">年份</span><input id="year" type="number" min="2024" max="2040"></label>
-        <div class="grp"><span class="lbl">校区</span>
-          <div class="seg" id="region"><button class="opt" data-v="east" aria-pressed="true">加东</button><button class="opt" data-v="west" aria-pressed="false">加西</button></div>
+        <label class="grp"><span class="lbl" data-i18n="year"></span><input id="year" type="number" min="2024" max="2040"></label>
+        <div class="grp"><span class="lbl" data-i18n="campus"></span>
+          <div class="seg" id="region"><button class="opt" data-v="east" aria-pressed="true" data-i18n="east"></button><button class="opt" data-v="west" aria-pressed="false" data-i18n="west"></button></div>
         </div>
       </div>
     </div>
 
     <div class="grp">
-      <span class="lbl">版式</span>
+      <span class="lbl" data-i18n="layout"></span>
       <div class="seg" id="layout">
-        <button class="opt" data-v="cal" aria-pressed="true">日历页<small>日期卡居中</small></button>
-        <button class="opt" data-v="bold" aria-pressed="false">大标题<small>上图下色块</small></button>
-        <button class="opt" data-v="arch" aria-pressed="false">拱窗<small>花纹包围</small></button>
+        <button class="opt" data-v="cal" aria-pressed="true" data-i18n="lCal"></button>
+        <button class="opt" data-v="bold" aria-pressed="false" data-i18n="lBold"></button>
+        <button class="opt" data-v="arch" aria-pressed="false" data-i18n="lArch"></button>
       </div>
       <div class="seg" id="size">
-        <button class="opt" data-v="story" aria-pressed="true">限时动态<small>1080×1920</small></button>
-        <button class="opt" data-v="post" aria-pressed="false">贴文直版<small>1080×1350</small></button>
+        <button class="opt" data-v="story" aria-pressed="true" data-i18n="sStory"></button>
+        <button class="opt" data-v="post" aria-pressed="false" data-i18n="sPost"></button>
       </div>
       <div id="variantBox" hidden><div id="variant"></div></div>
-      <button class="btn ghost" id="shuffle">🎲 换个花样（场景、装饰、吉祥物位置）</button>
+      <button class="btn ghost" id="shuffle" data-i18n="shuffle"></button>
     </div>
 
     <div class="grp">
-      <span class="lbl">吉祥物（可以选 1–4 只，按顺序排）</span>
+      <span class="lbl" data-i18n="mascots"></span>
       <div class="mascots" id="mascot"></div>
-      <label class="btn ghost" style="text-align:center;cursor:pointer" for="up">⬆ 上传自己的吉祥物图片（去背 PNG 最好）</label>
+      <label class="btn ghost" style="text-align:center;cursor:pointer" for="up" data-i18n="upload"></label>
       <input type="file" id="up" accept="image/*" hidden>
     </div>
 
     <div class="grp">
-      <span class="lbl">放假日期</span>
+      <span class="lbl" data-i18n="daysOff"></span>
       <div class="dates" id="dates"></div>
-      <button class="btn ghost" id="addDate">＋ 加一天</button>
-      <label class="grp"><span class="lbl">复课日期（自动算下一个上课日）</span><input id="ret" type="date"></label>
+      <button class="btn ghost" id="addDate" data-i18n="addDay"></button>
+      <label class="grp"><span class="lbl" data-i18n="retDate"></span><input id="ret" type="date"></label>
     </div>
 
     <div class="grp">
-      <span class="lbl">文字</span>
-      <label class="grp"><span class="note">大标题（换行就是分行）</span><textarea id="tTitle" rows="2"></textarea></label>
-      <label class="grp"><span class="note">中文大字（书法字，留空就不显示）</span><input id="tHero" type="text"></label>
-      <label class="grp"><span class="note">大数字（元旦大数字场景用，留空就是年份）</span><input id="tBig" type="text" maxlength="6"></label>
-      <label class="grp"><span class="note">英文副标题</span><input id="tSub" type="text"></label>
-      <label class="check"><input type="checkbox" id="closed" checked>学校放假（显示"停课"和"复课"信息；不勾就是纯节日祝福）</label>
+      <span class="lbl" data-i18n="text"></span>
+      <label class="grp"><span class="note" data-i18n="tTitle"></span><textarea id="tTitle" rows="2"></textarea></label>
+      <label class="grp"><span class="note" data-i18n="tHero"></span><input id="tHero" type="text"></label>
+      <label class="grp"><span class="note" data-i18n="tBig"></span><input id="tBig" type="text" maxlength="6"></label>
+      <label class="grp"><span class="note" data-i18n="tSub"></span><input id="tSub" type="text"></label>
+      <label class="check"><input type="checkbox" id="closed" checked><span data-i18n="closed"></span></label>
       <div class="row2">
-        <label class="grp"><span class="note">公告（法）</span><input id="tNoticeFr" type="text"></label>
-        <label class="grp"><span class="note">公告（英）</span><input id="tNoticeEn" type="text"></label>
+        <label class="grp"><span class="note" data-i18n="noticeFr"></span><input id="tNoticeFr" type="text"></label>
+        <label class="grp"><span class="note" data-i18n="noticeEn"></span><input id="tNoticeEn" type="text"></label>
       </div>
       <div class="row2">
-        <label class="grp"><span class="note">复课（法）</span><input id="tRetFr" type="text"></label>
-        <label class="grp"><span class="note">复课（英）</span><input id="tRetEn" type="text"></label>
+        <label class="grp"><span class="note" data-i18n="retFr"></span><input id="tRetFr" type="text"></label>
+        <label class="grp"><span class="note" data-i18n="retEn"></span><input id="tRetEn" type="text"></label>
       </div>
-      <label class="check"><input type="checkbox" id="cnOn">加一行中文</label>
-      <input id="tCn" type="text" aria-label="中文内容">
-      <label class="grp"><span class="note">校区（留空就不显示）</span><input id="tCampus" type="text"></label>
+      <label class="check"><input type="checkbox" id="cnOn"><span data-i18n="cnOn"></span></label>
+      <input id="tCn" type="text" data-i18n-aria="aCn" aria-label="Chinese line">
+      <label class="grp"><span class="note" data-i18n="tCampus"></span><input id="tCampus" type="text"></label>
     </div>
 
     <details id="adjBox">
-      <summary>微调位置和大小（也可以直接在右边图上拖每只吉祥物和文字）</summary>
+      <summary data-i18n="adjSum"></summary>
       <div class="grp">
-        <label class="adj"><span>标题大小</span><input type="range" id="aT" min="60" max="140" value="100"><b id="aTv">100%</b></label>
-        <label class="adj"><span>其他文字</span><input type="range" id="aB" min="60" max="140" value="100"><b id="aBv">100%</b></label>
-        <label class="adj"><span>文字左右</span><input type="range" id="aTx" min="-500" max="500" value="0"><b id="aTxv">0</b></label>
-        <label class="adj"><span>文字上下</span><input type="range" id="aTy" min="-600" max="600" value="0"><b id="aTyv">0</b></label>
-        <span class="note">上面两条是整组文字一起移；在图上直接拖，就只移那一行（标题、日期、公告…各自分开）。</span>
-        <label class="adj"><span>大数字大小</span><input type="range" id="aN" min="40" max="160" value="100"><b id="aNv">100%</b></label>
-        <label class="adj"><span>大数字左右</span><input type="range" id="aNx" min="-600" max="600" value="0"><b id="aNxv">0</b></label>
-        <label class="adj"><span>大数字上下</span><input type="range" id="aNy" min="-400" max="1200" value="0"><b id="aNyv">0</b></label>
-        <span class="note">吉祥物：先选要调哪一只（或在图上点它）</span>
+        <label class="adj"><span data-i18n="aT"></span><input type="range" id="aT" min="60" max="140" value="100"><b id="aTv">100%</b></label>
+        <label class="adj"><span data-i18n="aB"></span><input type="range" id="aB" min="60" max="140" value="100"><b id="aBv">100%</b></label>
+        <label class="adj"><span data-i18n="aTx"></span><input type="range" id="aTx" min="-500" max="500" value="0"><b id="aTxv">0</b></label>
+        <label class="adj"><span data-i18n="aTy"></span><input type="range" id="aTy" min="-600" max="600" value="0"><b id="aTyv">0</b></label>
+        <span class="note" data-i18n="adjNote"></span>
+        <label class="adj"><span data-i18n="aN"></span><input type="range" id="aN" min="40" max="160" value="100"><b id="aNv">100%</b></label>
+        <label class="adj"><span data-i18n="aNx"></span><input type="range" id="aNx" min="-600" max="600" value="0"><b id="aNxv">0</b></label>
+        <label class="adj"><span data-i18n="aNy"></span><input type="range" id="aNy" min="-400" max="1200" value="0"><b id="aNyv">0</b></label>
+        <span class="note" data-i18n="mNote"></span>
         <div class="seg" id="selBox"></div>
-        <label class="adj"><span>大小</span><input type="range" id="aM" min="30" max="200" value="100"><b id="aMv">100%</b></label>
-        <label class="adj"><span>左右</span><input type="range" id="aMx" min="-600" max="600" value="0"><b id="aMxv">0</b></label>
-        <label class="adj"><span>上下</span><input type="range" id="aMy" min="-900" max="400" value="0"><b id="aMyv">0</b></label>
-        <button class="btn ghost" id="aReset">恢复默认</button>
+        <label class="adj"><span data-i18n="aM"></span><input type="range" id="aM" min="30" max="200" value="100"><b id="aMv">100%</b></label>
+        <label class="adj"><span data-i18n="aMx"></span><input type="range" id="aMx" min="-600" max="600" value="0"><b id="aMxv">0</b></label>
+        <label class="adj"><span data-i18n="aMy"></span><input type="range" id="aMy" min="-900" max="400" value="0"><b id="aMyv">0</b></label>
+        <button class="btn ghost" id="aReset" data-i18n="reset"></button>
       </div>
     </details>
 
     <details>
-      <summary>颜色和 Logo</summary>
+      <summary data-i18n="colSum"></summary>
       <div class="grp">
         <div class="colors">
-          <label class="check" for="pick">自选主色</label><input type="color" id="pick" value="#1fa8e0">
-          <button class="btn ghost" id="resetColor">用节日默认色</button>
+          <label class="check" for="pick" data-i18n="pick"></label><input type="color" id="pick" value="#1fa8e0">
+          <button class="btn ghost" id="resetColor" data-i18n="resetColor"></button>
         </div>
         <span class="lbl">Logo</span>
         <div class="seg" id="logo">
-          <button class="opt" data-v="logo_std" aria-pressed="true">标准</button>
-          <button class="opt" data-v="logo_lc" aria-pressed="false">LC 认证</button>
+          <button class="opt" data-v="logo_std" aria-pressed="true" data-i18n="logoStd"></button>
+          <button class="opt" data-v="logo_lc" aria-pressed="false" data-i18n="logoLc"></button>
         </div>
       </div>
     </details>
   </section>
 
-  <section class="preview" aria-label="预览">
+  <section class="preview" data-i18n-aria="aPreview" aria-label="Preview">
     <div class="frame"><canvas id="cv" width="1080" height="1920"></canvas></div>
     <div class="actions">
-      <button class="btn" id="dl">下载 JPG</button>
+      <button class="btn" id="dl" data-i18n="dl"></button>
       <span class="status" id="status" role="status"></span>
     </div>
-    <p class="note" style="max-width:460px">放假日期按联邦和省份规则推算。学校实际放几天（例如圣诞、复活节）请先在"放假日期"里确认再下载。</p>
+    <p class="note" style="max-width:460px" data-i18n="foot"></p>
   </section>
 </div>
 
@@ -1443,6 +1451,101 @@ function special(kind,p,t){
 }
 let raf=0; function queueDraw(){cancelAnimationFrame(raf);raf=requestAnimationFrame(draw);}
 
+
+/* ================= interface language ================= */
+const L={
+ en:{title:"MLI holiday poster",intro:"Pick a holiday and year — the days off, return-to-class date and text are filled in automatically. You can still change every field below.",
+  holiday:"Holiday",year:"Year",campus:"Campus",east:"East",west:"West",layout:"Layout",
+  lCal:"Calendar<small>Date card centred</small>",lBold:"Big title<small>Image over colour block</small>",lArch:"Arch<small>Framed by pattern</small>",
+  sStory:"Story<small>1080×1920</small>",sPost:"Portrait post<small>1080×1350</small>",
+  shuffle:"🎲 Shuffle (scene, decorations, mascot positions)",mascots:"Mascots (pick 1–4, in order)",upload:"⬆ Upload your own mascot (transparent PNG works best)",
+  daysOff:"Days off",addDay:"＋ Add a day",retDate:"Return-to-class date (next school day, calculated automatically)",text:"Text",
+  tTitle:"Main title (a line break starts a new line)",tHero:"Chinese calligraphy text (leave blank to hide)",tBig:"Big number (New Year big-number scenes; blank = the year)",tSub:"English subtitle",
+  closed:"School closed (shows the closure and return-to-class lines; untick for a greeting only)",
+  noticeFr:"Notice (FR)",noticeEn:"Notice (EN)",retFr:"Return to class (FR)",retEn:"Return to class (EN)",cnOn:"Add a line in Chinese",aCn:"Chinese line",tCampus:"Campus line (leave blank to hide)",
+  adjSum:"Fine-tune position and size (you can also drag each mascot and text line on the preview)",
+  aT:"Title size",aB:"Other text",aTx:"Text ←→",aTy:"Text ↑↓",adjNote:"These two sliders move all the text together; dragging on the preview moves just that line (title, dates, notice… each on its own).",
+  aN:"Number size",aNx:"Number ←→",aNy:"Number ↑↓",mNote:"Mascots: first choose which one to adjust (or click it on the preview)",
+  aM:"Size",aMx:"←→",aMy:"↑↓",reset:"Reset to default",colSum:"Colours and logo",pick:"Main colour",resetColor:"Use holiday colour",logoStd:"Standard",logoLc:"LC certified",
+  dl:"Download JPG",foot:"Days off are calculated from federal and provincial rules. Check how many days the school actually closes (e.g. Christmas, Easter) under “Days off” before downloading.",
+  aSettings:"Settings",aPreview:"Preview",
+  daily:"Everyday",thisHol:" (this holiday)",none:"None",all:"All together",zodiac:"Zodiac",zodiacY:z=>`This year’s zodiac (${z[2]})`,mine:"My upload",
+  dayN:n=>`Day off ${n}`,del:"Remove this day",gen:"Generating…",saved:"Saved: ",dlDone:"Downloaded: ",cancel:"Download cancelled",
+  noDl:"Downloading isn’t available here. Save the HTML file to your computer and open it in a browser."},
+ fr:{title:"Affiche de congé MLI",intro:"Choisissez un congé et une année : les jours de congé, la date de retour en classe et les textes se remplissent automatiquement. Chaque champ ci-dessous reste modifiable.",
+  holiday:"Congé",year:"Année",campus:"Campus",east:"Est",west:"Ouest",layout:"Mise en page",
+  lCal:"Calendrier<small>Date au centre</small>",lBold:"Grand titre<small>Image sur bloc de couleur</small>",lArch:"Arche<small>Encadré de motifs</small>",
+  sStory:"Story<small>1080×1920</small>",sPost:"Publication verticale<small>1080×1350</small>",
+  shuffle:"🎲 Varier (scène, décor, position des mascottes)",mascots:"Mascottes (1 à 4, dans l’ordre)",upload:"⬆ Téléverser votre propre mascotte (PNG sans fond idéalement)",
+  daysOff:"Jours de congé",addDay:"＋ Ajouter un jour",retDate:"Date de retour en classe (prochain jour d’école, calculée automatiquement)",text:"Textes",
+  tTitle:"Titre principal (un retour à la ligne = une nouvelle ligne)",tHero:"Texte calligraphié chinois (laisser vide pour masquer)",tBig:"Grand chiffre (scènes Nouvel An ; vide = l’année)",tSub:"Sous-titre anglais",
+  closed:"École fermée (affiche la fermeture et le retour en classe ; décocher pour un simple message de vœux)",
+  noticeFr:"Avis (FR)",noticeEn:"Avis (EN)",retFr:"Retour en classe (FR)",retEn:"Retour en classe (EN)",cnOn:"Ajouter une ligne en chinois",aCn:"Ligne en chinois",tCampus:"Ligne campus (laisser vide pour masquer)",
+  adjSum:"Ajuster position et taille (vous pouvez aussi glisser chaque mascotte et ligne de texte sur l’aperçu)",
+  aT:"Taille du titre",aB:"Autres textes",aTx:"Texte ←→",aTy:"Texte ↑↓",adjNote:"Ces deux curseurs déplacent tout le texte ensemble ; glisser sur l’aperçu ne déplace que la ligne choisie (titre, dates, avis…).",
+  aN:"Taille du chiffre",aNx:"Chiffre ←→",aNy:"Chiffre ↑↓",mNote:"Mascottes : choisissez d’abord celle à ajuster (ou cliquez dessus dans l’aperçu)",
+  aM:"Taille",aMx:"←→",aMy:"↑↓",reset:"Réinitialiser",colSum:"Couleurs et logo",pick:"Couleur principale",resetColor:"Couleur du congé",logoStd:"Standard",logoLc:"Certifié LC",
+  dl:"Télécharger en JPG",foot:"Les jours de congé sont calculés selon les règles fédérales et provinciales. Vérifiez le nombre réel de jours de fermeture (p. ex. Noël, Pâques) dans « Jours de congé » avant de télécharger.",
+  aSettings:"Réglages",aPreview:"Aperçu",
+  daily:"Au quotidien",thisHol:" (ce congé)",none:"Aucune",all:"Toutes ensemble",zodiac:"Zodiaque",zodiacY:z=>`Signe de l’année (${z[1].replace(/^(du |de la )/,"")})`,mine:"Mon image",
+  dayN:n=>`Jour de congé ${n}`,del:"Supprimer ce jour",gen:"Création…",saved:"Enregistré : ",dlDone:"Téléchargé : ",cancel:"Téléchargement annulé",
+  noDl:"Le téléchargement n’est pas disponible ici. Enregistrez le fichier HTML sur votre ordinateur et ouvrez-le dans un navigateur."},
+ zh:{title:"MLI 放假通知海报",intro:"选节日和年份，放假日期、复课日期和文字都会自动生成，下面每一项都可以再改。",
+  holiday:"节日",year:"年份",campus:"校区",east:"加东",west:"加西",layout:"版式",
+  lCal:"日历页<small>日期卡居中</small>",lBold:"大标题<small>上图下色块</small>",lArch:"拱窗<small>花纹包围</small>",
+  sStory:"限时动态<small>1080×1920</small>",sPost:"贴文直版<small>1080×1350</small>",
+  shuffle:"🎲 换个花样（场景、装饰、吉祥物位置）",mascots:"吉祥物（可以选 1–4 只，按顺序排）",upload:"⬆ 上传自己的吉祥物图片（去背 PNG 最好）",
+  daysOff:"放假日期",addDay:"＋ 加一天",retDate:"复课日期（自动算下一个上课日）",text:"文字",
+  tTitle:"大标题（换行就是分行）",tHero:"中文大字（书法字，留空就不显示）",tBig:"大数字（元旦大数字场景用，留空就是年份）",tSub:"英文副标题",
+  closed:"学校放假（显示“停课”和“复课”信息；不勾就是纯节日祝福）",
+  noticeFr:"公告（法）",noticeEn:"公告（英）",retFr:"复课（法）",retEn:"复课（英）",cnOn:"加一行中文",aCn:"中文内容",tCampus:"校区（留空就不显示）",
+  adjSum:"微调位置和大小（也可以直接在右边图上拖每只吉祥物和文字）",
+  aT:"标题大小",aB:"其他文字",aTx:"文字左右",aTy:"文字上下",adjNote:"上面两条是整组文字一起移；在图上直接拖，就只移那一行（标题、日期、公告…各自分开）。",
+  aN:"大数字大小",aNx:"大数字左右",aNy:"大数字上下",mNote:"吉祥物：先选要调哪一只（或在图上点它）",
+  aM:"大小",aMx:"左右",aMy:"上下",reset:"恢复默认",colSum:"颜色和 Logo",pick:"自选主色",resetColor:"用节日默认色",logoStd:"标准",logoLc:"LC 认证",
+  dl:"下载 JPG",foot:"放假日期按联邦和省份规则推算。学校实际放几天（例如圣诞、复活节）请先在“放假日期”里确认再下载。",
+  aSettings:"设置",aPreview:"预览",
+  daily:"日常",thisHol:"（本节日）",none:"不显示",all:"全部一起",zodiac:"生肖",zodiacY:z=>`今年生肖（${z[0]}）`,mine:"我上传的",
+  dayN:n=>`放假日期 ${n}`,del:"删除这一天",gen:"正在生成…",saved:"已保存：",dlDone:"已下载：",cancel:"已取消下载",
+  noDl:"这里无法下载，请把 HTML 文件存到电脑上用浏览器打开。"}
+};
+const HOLN={
+ newyear:["New Year’s Day","Jour de l’An"],lunar:["Lunar New Year","Nouvel An lunaire"],valentin:["Valentine’s Day","Saint-Valentin"],
+ family:["Family Day","Fête de la famille"],stpat:["St. Patrick’s Day","Saint-Patrick"],easter:["Easter (Good Friday)","Pâques (Vendredi saint)"],
+ victoria:["Victoria Day","Fête de la Reine"],duanwu:["Dragon Boat Festival","Fête des Bateaux-Dragons"],stjean:["Quebec National Holiday","Fête nationale du Québec"],
+ canada:["Canada Day","Fête du Canada"],civic:["Civic Holiday (East) / BC Day (West)","Congé civique (Est) / Jour de la C.-B. (Ouest)"],
+ labour:["Labour Day","Fête du Travail"],midaut:["Mid-Autumn Festival","Fête de la Mi-Automne"],truth:["National Day for Truth and Reconciliation","Journée nationale de la vérité et de la réconciliation"],
+ thanks:["Thanksgiving","Action de grâce"],halloween:["Halloween","Halloween"],remem:["Remembrance Day","Jour du Souvenir"],
+ xmas:["Christmas & New Year break","Congé de Noël et du Nouvel An"],custom:["Other / custom","Autre / personnalisé"]};
+const GRPN={xmas:["Christmas","Noël"],easter:["Easter","Pâques"],civic:["Provincial holiday","Congé provincial"]};
+const MASN={fa:["Fa","Fa"],ying:["Ying","Ying"],mei:["Mei","Mei"],family:["The trio","Le trio"],
+ ez_mei:["Mei · Egg basket","Mei · Panier d’œufs"],ez_ying:["Ying · Egg basket","Ying · Panier d’œufs"],ny_mei:["Mei · Champagne","Mei · Champagne"],ny_ying:["Ying · Gift","Ying · Cadeau"],
+ cny_fa:["Fa · Lunar New Year","Fa · Nouvel An lunaire"],cny_ying:["Ying · Lunar New Year","Ying · Nouvel An lunaire"],cny_mei:["Mei · Lunar New Year","Mei · Nouvel An lunaire"],
+ ma_mei:["Mei · Barbecue","Mei · Barbecue"],ma_ying:["Ying · Pomelo","Ying · Pomelo"],ma_fa:["Fa · Mooncake","Fa · Gâteau de lune"],
+ orange:["Fa · Orange shirt","Fa · Chandail orange"],stpat:["Fa · St. Patrick","Fa · Saint-Patrick"],bunny:["Bunny costume","Costume de lapin"],
+ fa_noel:["Fa · Santa hat","Fa · Bonnet de Noël"],fa_santa:["Fa · Santa suit","Fa · Costume de père Noël"],fa_xmas:["Fa · Christmas 2","Fa · Noël 2"],
+ ying_xmas:["Ying · Christmas","Ying · Noël"],mei_xmas:["Mei · Christmas","Mei · Noël"],canada:["Fa · Canada flag","Fa · Drapeau du Canada"],quebec:["Fa · Quebec","Fa · Québec"],
+ labor:["Fa · Hard hat","Fa · Casque de chantier"],pumpkin:["Fa · Pumpkin","Fa · Citrouille"],beach:["Fa · Vacation","Fa · Vacances"],
+ trio:["Trio · Thanksgiving dinner","Trio · Repas de l’Action de grâce"],cake:["Fa · Cake","Fa · Gâteau"],love:["Fa · Heart","Fa · Cœur"],welcome:["Fa · Welcome","Fa · Bienvenue"],
+ book:["Fa · Reading","Fa · Lecture"],dragon:["Fa · Dragon Boat","Fa · Bateaux-dragons"],va_mei:["Mei · Chocolate","Mei · Chocolat"],va_fa:["Fa · Rose","Fa · Rose"],
+ va_pair:["Fa & Mei · Hand in hand","Fa et Mei · Main dans la main"],hw_fa:["Fa · Vampire","Fa · Vampire"]};
+let LANG="en"; try{const v=localStorage.getItem("mliPosterLang"); if(v&&L[v]) LANG=v;}catch(e){}
+const t_=k=>L[LANG][k];
+const pickN=(map,k,cn)=>LANG==="zh"||!map[k]?cn:map[k][LANG==="fr"?1:0];
+const holName=k=>pickN(HOLN,k,TH[k].cn);
+const grpName=(k,cn)=>pickN(GRPN[k]?GRPN:HOLN,k,cn);
+const masName=k=>{if(k==="upload")return t_("mine");const cn=(A.lib.find(x=>x[0]===k)||[k,k])[1];return pickN(MASN,k,cn);};
+function applyLang(){
+  document.documentElement.lang=LANG==="zh"?"zh-Hans":LANG;
+  document.title=t_("title");
+  document.querySelectorAll("[data-i18n]").forEach(el=>el.innerHTML=t_(el.dataset.i18n));
+  document.querySelectorAll("[data-i18n-aria]").forEach(el=>el.setAttribute("aria-label",t_(el.dataset.i18nAria)));
+  $("lang").querySelectorAll("[data-v]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===LANG?"true":"false"));
+}
+$("lang").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(!b||b.dataset.v===LANG)return;LANG=b.dataset.v;
+  try{localStorage.setItem("mliPosterLang",LANG);}catch(e){}
+  applyLang(); fillHolidays(); renderMascots(); renderSel(); renderDates(); $("status").textContent="";});
+
 /* ================= UI ================= */
 function bindSeg(id,key,after){
   const box=$(id);
@@ -1452,7 +1555,7 @@ function bindSeg(id,key,after){
 }
 function fillHolidays(){
   const sel=$("hol"); const cur=S.hol;
-  sel.innerHTML=ORDER.filter(k=>!(TH[k].east&&S.region==="west")).map(k=>`<option value="${k}">${TH[k].cn}</option>`).join("");
+  sel.innerHTML=ORDER.filter(k=>!(TH[k].east&&S.region==="west")).map(k=>`<option value="${k}">${holName(k)}</option>`).join("");
   if(!TH[cur]||(TH[cur].east&&S.region==="west")) S.hol="custom";
   sel.value=S.hol;
 }
@@ -1475,20 +1578,20 @@ const MGROUP=[
   ["xmas","圣诞节",["fa_noel","fa_santa","fa_xmas","ying_xmas","mei_xmas"]],
 ];
 function renderMascots(){
-  const box=$("mascot"), name=k=>k==="zodiac"?`今年生肖（${zod(S.year)[0]}）`:((A.lib.find(x=>x[0]===k)||[k,k])[1]);
+  const box=$("mascot"), name=k=>k==="zodiac"?t_("zodiacY")(zod(S.year)):masName(k);
   const used=new Set(MGROUP.flatMap(g=>g[2]));
   const general=["fa","ying","mei",...A.lib.map(x=>x[0]).filter(k=>!used.has(k)&&!["fa","ying","mei"].includes(k))];
   const cur=MGROUP.find(g=>g[0]===S.hol);
-  const groups=[...(cur?[cur]:[]),["","日常",general],...MGROUP.filter(g=>g!==cur)];
+  const groups=[...(cur?[cur]:[]),["",t_("daily"),general],...MGROUP.filter(g=>g!==cur)];
   const btn=k=>{const n=S.mascots.indexOf(k);const on=k==="none"?!S.mascots.length:n>=0;
     const src=k==="zodiac"?ZOONEW[((S.year-2020)%12+12)%12][0]:A.img[k]; if(k!=="none"&&!src) return "";
-    return `<button class="opt" data-v="${k}" aria-pressed="${on}" style="position:relative">${n>=0?`<span class="badge">${n+1}</span>`:""}${k==="none"?'<span class="none">∅</span>':`<img alt="" src="${src}">`}${k==="none"?"不显示":name(k)}</button>`;};
-  box.innerHTML=btn("none")+groups.map(([id,label,ks])=>`<div class="mhead">${label}${id===S.hol?"（本节日）":""}</div>`+ks.map(btn).join("")).join("");
+    return `<button class="opt" data-v="${k}" aria-pressed="${on}" style="position:relative">${n>=0?`<span class="badge">${n+1}</span>`:""}${k==="none"?'<span class="none">∅</span>':`<img alt="" src="${src}">`}${k==="none"?t_("none"):name(k)}</button>`;};
+  box.innerHTML=btn("none")+groups.map(([id,label,ks])=>`<div class="mhead">${id?grpName(id,label):label}${id===S.hol?t_("thisHol"):""}</div>`+ks.map(btn).join("")).join("");
 }
 $("up").addEventListener("change",e=>{
   const f=e.target.files&&e.target.files[0]; if(!f) return;
   const rd=new FileReader(); rd.onload=()=>{const i=new Image(); i.onload=()=>{IMG.upload=i; A.img.upload=rd.result;
-    if(!A.lib.some(x=>x[0]==="upload")) A.lib.unshift(["upload","我上传的"]); GCACHE={}; S.mascots=["upload"]; renderMascots(); queueDraw();}; i.src=rd.result;};
+    if(!A.lib.some(x=>x[0]==="upload")) A.lib.unshift(["upload","upload"]); GCACHE={}; S.mascots=["upload"]; renderMascots(); queueDraw();}; i.src=rd.result;};
   rd.readAsDataURL(f); e.target.value="";
 });
 $("mascot").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(!b)return;const k=b.dataset.v;
@@ -1500,7 +1603,7 @@ function renderDates(){
   const box=$("dates"); box.innerHTML="";
   S.dates.forEach((d,i)=>{
     const row=document.createElement("div"); row.className="drow";
-    row.innerHTML=`<input type="date" id="dt${i}" value="${d}" aria-label="放假日期 ${i+1}"><button class="x" aria-label="删除这一天">✕</button>`;
+    row.innerHTML=`<input type="date" id="dt${i}" value="${d}" aria-label="${t_("dayN")(i+1)}"><button class="x" aria-label="${t_("del")}">✕</button>`;
     row.querySelector("input").onchange=e=>{if(e.target.value){S.dates[i]=e.target.value;datesChanged();}};
     row.querySelector("button").onclick=()=>{if(S.dates.length>1){S.dates.splice(i,1);datesChanged();}};
     box.appendChild(row);
@@ -1521,13 +1624,13 @@ bindSeg("logo","logo",queueDraw);
 function renderVariants(){ /* scenes are picked by the shuffle button */ }
 const ADJ=[["aT","tScale",100,"%"],["aB","bScale",100,"%"],["aTy","ty",1,""],["aTx","tx",1,""],["aN","nS",100,"%"],["aNx","nx",1,""],["aNy","ny",1,""]];
 const MADJ=[["aM","s",100,"%","mScale"],["aMx","x",1,"","mx"],["aMy","y",1,"","my"]];
-const mName=k=>k==="zodiac"?"生肖":(A.lib.find(x=>x[0]===k)||[k,k])[1];
+const mName=k=>k==="zodiac"?t_("zodiac"):masName(k);
 function off(k){return S.mOff[k]||(S.mOff[k]={x:0,y:0,s:1});}
 function renderSel(){
   const ks=S.mascots.filter(k=>mImg(k));
   if(S.sel&&!ks.includes(S.sel)) S.sel="";
   $("selBox").hidden=ks.length<1;
-  $("selBox").innerHTML=[["","全部一起"],...ks.map(k=>[k,mName(k)])].map(([k,l])=>`<button class="opt" data-v="${k}" aria-pressed="${S.sel===k}">${l}</button>`).join("");
+  $("selBox").innerHTML=[["",t_("all")],...ks.map(k=>[k,mName(k)])].map(([k,l])=>`<button class="opt" data-v="${k}" aria-pressed="${S.sel===k}">${l}</button>`).join("");
 }
 $("selBox").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(!b)return;S.sel=b.dataset.v;renderSel();syncAdj();flashSel();});
 function syncAdj(){
@@ -1574,17 +1677,17 @@ $("resetColor").onclick=()=>{S.custom=null;queueDraw();};
 /* ================= download ================= */
 const dlCap=(window.claude&&window.claude.use)?window.claude.use("downloads").catch(()=>null):Promise.resolve(null);
 $("dl").onclick=async()=>{
-  const st=$("status"); st.textContent="正在生成…"; SHOWSEL=false; draw(); SHOWSEL=true;
+  const st=$("status"); st.textContent=t_("gen"); SHOWSEL=false; draw(); SHOWSEL=true;
   const blob=await new Promise(r=>cv.toBlob(r,"image/jpeg",0.94)); queueDraw();
   const name=`MLI_conge_${S.hol}_${S.dates[0]||S.year}_${S.size==="story"?"story":"post"}.jpg`;
   const dl=await Promise.race([dlCap,new Promise(r=>setTimeout(()=>r(null),1500))]);
   if(dl){
-    try{await dl.save({filename:name,data:blob});st.textContent="已保存："+name;}
-    catch(e){st.textContent=e&&e.code==="declined"?"已取消下载":"这里无法下载，请把 HTML 文件存到电脑上用浏览器打开。";}
+    try{await dl.save({filename:name,data:blob});st.textContent=t_("saved")+name;}
+    catch(e){st.textContent=e&&e.code==="declined"?t_("cancel"):t_("noDl");}
     return;
   }
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
-  st.textContent="已下载："+name;
+  st.textContent=t_("dlDone")+name;
 };
 
 /* ================= boot ================= */
@@ -1596,7 +1699,7 @@ $("dl").onclick=async()=>{
   // a holiday that falls exactly today always wins (e.g. Jan 1 opens New Year, not the Christmas break)
   for(const y of [now.getFullYear()]) for(const k of ORDER){ if(k==="custom") continue; const d=TH[k].dates(y,"east")[0]; if(iso(d)===iso(now)) best={k,y,d}; }
   if(best){S.hol=best.k;S.year=best.y;}
-  $("year").value=S.year; fillHolidays();
+  applyLang(); $("year").value=S.year; fillHolidays();
   const keys=Object.keys(A.img);
   const ims=await Promise.all(keys.map(k=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=A.img[k];})));
   keys.forEach((k,i)=>IMG[k]=ims[i]);
